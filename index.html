@@ -800,7 +800,7 @@ q(){
 answer(){
   const i=S.step,q=QS[i],m=S.ans[i],ok=m===q.a,lastQ=i===QS.length-1;
   return `<div class="pg fit">${top_()}<div class="qmid"><div class="qcard">
-    ${head(ok?'✅':'❌',ok?'Верно! Плюс один балл':'Неверно',ok?'':`Ваш ответ: ${LET[m]}. ${q.o[m]}`)}
+    ${head(ok?'✅':'❌',`${ok?'Верно':'Неверно'}, ${who()}`,ok?'Плюс один балл':`Ваш ответ: ${LET[m]}. ${q.o[m]}`)}
     <div class="txt"><p class="ra">Правильный ответ: ${LET[q.a]} – ${esc(q.right)}</p>${ps(q.x)}</div>
     <div class="extra"><div class="xh">🎅 Комментарий Деда Мороза</div><p>${esc(q.c)}</p></div>
   </div><button class="btn" onclick="next()">${lastQ?'Узнать результат':QS[i+1].r!==q.r?`Раунд ${ROUNDS[QS[i+1].r].n}`:'Следующий вопрос'}</button></div></div>`;
